@@ -106,7 +106,7 @@ h2{font-size:26px;margin:14px 0 8px;line-height:1.1}
 .track i{display:block;height:100%;background:var(--ink)}
 </style>
 <section id="v-acc" hidden>
-  <div class="total"><small>Saldo total en tus cuentas</small><div class="num" id="tot"></div></div>
+  <div class="total"><small>Saldo total en tus cuentas</small><div class="num" id="tot"></div><small id="savTxt"></small></div>
   <div class="accs" id="accs"></div>
   <h2>Deudas</h2>
   <div class="total" style="background:var(--card);color:var(--ink)"><small>Te falta por pagar</small><div class="num" id="debtTot"></div><small id="debtNote"></small></div>
@@ -311,7 +311,9 @@ const inMonth=k=>db.tx.filter(t=>t.d.slice(0,7)===k);
 const sums=k=>inMonth(k).reduce((a,t)=>(t.t!=='move'&&(a[t.t]+=t.a),a),{in:0,out:0});
 function bal(id){const a=db.acc.find(x=>x.id===id);let b=a?+a.i||0:0;
   for(const t of db.tx){if(t.t==='in'&&t.acc===id)b+=t.a;if(t.t==='out'&&t.acc===id)b-=t.a;if(t.t==='move'){if(t.acc===id)b-=t.a;if(t.to===id)b+=t.a}}return b}
-const total=()=>db.acc.reduce((s,a)=>s+bal(a.id),0);
+const isSav=a=>a.sav!==undefined?!!a.sav:/ahorro/i.test(a.n);
+const total=()=>db.acc.filter(a=>!isSav(a)).reduce((s,a)=>s+bal(a.id),0);
+const savTot=()=>db.acc.filter(isSav).reduce((s,a)=>s+bal(a.id),0);
 
 /* ---------- render ---------- */
 function renderHead(){
@@ -347,8 +349,8 @@ function debtInfo(f){
   return{n,left,paid:n-left,rest:left*f.a};
 }
 function renderAcc(){
-  $('tot').textContent=money(total());
-  $('accs').innerHTML=db.acc.map(a=>{const b=bal(a.id),c=accCol(a);return `<button class="acc${b<0?' neg':''}" data-acc="${esc(a.id)}" style="background:${esc(c)};color:${txtOn(c)}"><small>${esc(a.n)}</small><b>${esc(money(b))}</b></button>`}).join('')+`<button class="add" id="addAcc">+ Cuenta</button>`;
+  $('tot').textContent=money(total());const st=db.acc.some(isSav);$('savTxt').textContent=st?`Aparte, en ahorro: ${money(savTot())} (no se suma)`:'';
+  $('accs').innerHTML=db.acc.map(a=>{const b=bal(a.id),c=accCol(a);return `<button class="acc${b<0?' neg':''}" data-acc="${esc(a.id)}" style="background:${esc(c)};color:${txtOn(c)}"><small>${esc(a.n)}</small><b>${esc(money(b))}</b>${isSav(a)?'<small>Ahorro · no se suma</small>':''}</button>`}).join('')+`<button class="add" id="addAcc">+ Cuenta</button>`;
   let sum=0,open=0;
   const rows=db.fx.filter(f=>f.debt).map(f=>{const d=debtInfo(f);
     if(d.left===null){open++;return `<button class="debt" data-fx="${esc(f.id)}"><div class="l"><b>${esc(f.n)}</b><span>${esc(money(f.a))}/mes</span></div><small>Sin fecha de término. Toca para agregarla.</small></button>`}
@@ -461,10 +463,12 @@ const mIn=(id,label,val,extra='')=>`<label class="t">${label}<input class="field
 // cuentas
 function editAcc(id){const a=db.acc.find(x=>x.id===id)||{n:'',i:0};
   modal(id?'Editar cuenta':'Nueva cuenta',`${mIn('mN','Nombre',a.n)}${mIn('mI','Saldo inicial (antes de tu primer movimiento)',a.i?a.i.toLocaleString('es-CL'):'','inputmode="numeric" data-money')}
+  <label class="t"><span style="display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);font-size:16px"><input type="checkbox" id="mSav"${isSav(a)?' checked':''} style="width:22px;height:22px"> Es cuenta de ahorro (no sumar al saldo total)</span></label>
   <label class="t">Color de la tarjeta<input type="color" id="mCol" value="${esc(accCol(a))}" style="width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:none"></label>
   <p class="note" style="margin:0">Saldo actual: ${esc(money(id?bal(id):0))}</p>`,
-  ()=>{if(!V('mN'))return 'Ponle un nombre.';const r={n:V('mN'),i:num(V('mI')),col:$('mCol').value};if(id)Object.assign(a,r);else db.acc.push({id:uid(),...r})},
-  id&&(()=>{if(db.tx.some(t=>t.acc===id||t.to===id))return 'Esta cuenta tiene movimientos, así que no se puede eliminar.';db.acc=db.acc.filter(x=>x.id!==id)}))}
+  ()=>{if(!V('mN'))return 'Ponle un nombre.';const r={n:V('mN'),i:num(V('mI')),col:$('mCol').value,sav:$('mSav').checked?1:0};if(id)Object.assign(a,r);else db.acc.push({id:uid(),...r})},
+  id&&(()=>{if(db.tx.some(t=>t.acc===id||t.to===id))return 'Esta cuenta tiene movimientos, así que no se puede eliminar.';db.acc=db.acc.filter(x=>x.id!==id)}));
+  $('mN').addEventListener('input',()=>{if(/ahorro/i.test(V('mN')))$('mSav').checked=true})}
 $('v-acc').addEventListener('click',e=>{const b=e.target.closest('[data-acc],#addAcc,[data-fx],[data-deu],#addDeu');if(!b)return;
   if(b.id==='addAcc')editAcc();else if(b.dataset.acc)editAcc(b.dataset.acc);else if(b.dataset.fx)editFx(b.dataset.fx);else editDeu(b.dataset.deu)});
 function editDeu(id){const d=db.deu.find(x=>x.id===id)||{n:'',s:0};
