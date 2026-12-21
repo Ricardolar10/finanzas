@@ -30,7 +30,8 @@ main{max-width:640px;margin:0 auto;padding:0 16px}
 <style>
 header{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.035) 46px 48px),radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.12),transparent 60%),var(--g);border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(20,20,30,.18);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 24px;position:relative;overflow:hidden}
 header main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;position:relative}
-header h1{margin:0;font-size:30px;line-height:1;grid-column:1/-1}
+header h1{margin:0;font-size:30px;line-height:1.1;grid-column:1/-1}
+.emo{font-size:.85em;white-space:nowrap}
 .mon{display:flex;align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:max-content;grid-column:1/-1;margin:6px 0 4px}
 .mon button{color:#fff;width:44px;font-size:22px}
 .mon span{font-size:15px;min-width:8em;text-align:center}
@@ -41,7 +42,7 @@ header h1{margin:0;font-size:30px;line-height:1;grid-column:1/-1}
 .io b{font-size:17px;font-weight:600}
 </style>
 <header><main>
-  <h1>Finanzas ricardolar</h1>
+  <h1>Finanzas ricardolar <span class="emo">💰😎</span></h1>
   <div class="mon"><button id="prev" aria-label="Mes anterior">‹</button><span id="monthLbl"></span><button id="next" aria-label="Mes siguiente">›</button></div>
   <div class="bal"><small>Balance del mes</small><div class="num" id="bal"></div></div>
   <svg id="ball" viewBox="0 0 100 100" aria-hidden="true"></svg>
@@ -255,7 +256,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:700}
 </style>
 <div id="lock" hidden><div class="in">
   <svg id="ball2" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"></svg>
-  <h1>Finanzas ricardolar</h1><div>Ingresa tu PIN</div>
+  <h1>Finanzas ricardolar <span class="emo">💰😎</span></h1><div>Ingresa tu PIN</div>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="pad" id="pad"></div>
 </div></div>
