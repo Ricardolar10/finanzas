@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#2a2c32">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Finanzas ricardolar</title>
 <link rel="manifest" href="manifest.json">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e4e4e6,#2a2a2d);--card:light-dark(#f3f3f4,#151517);--inv:light-dark(#fff,#000)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#17181c);--ink:light-dark(#26282e,#efeeea);--mute:light-dark(#6e7078,#9c9ea6);--line:light-dark(#e2e1dd,#2d2f36);--card:light-dark(#ffffff,#212228);--inv:light-dark(#fff,#1d1e23);--g:linear-gradient(155deg,#3a3d45 0%,#24262c 55%,#1b1c21 100%);--sh:0 1px 2px rgba(20,20,30,.05),0 6px 18px rgba(20,20,30,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
@@ -28,7 +28,7 @@ main{max-width:640px;margin:0 auto;padding:0 16px}
 <body>
 
 <style>
-header{background:#000 repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 24px;position:relative;overflow:hidden}
+header{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.035) 46px 48px),radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.12),transparent 60%),var(--g);border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(20,20,30,.18);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 24px;position:relative;overflow:hidden}
 header main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;position:relative}
 header h1{margin:0;font-size:30px;line-height:1;grid-column:1/-1}
 .mon{display:flex;align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:max-content;grid-column:1/-1;margin:6px 0 4px}
@@ -62,7 +62,7 @@ h2{font-size:26px;margin:14px 0 8px;line-height:1.1}
 .amt{font-weight:600;white-space:nowrap;text-align:end}
 .amt.o{font-weight:500}
 .amt small{text-align:end}
-.pend{background:var(--card);border-radius:16px;padding:4px 14px;margin-bottom:6px}
+.pend{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:4px 14px;margin-bottom:6px}
 .pi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line)}
 .pi:last-child{border-bottom:0}.pi .tx{grid-template-columns:minmax(0,1fr) auto;border:0}
 .chk{width:44px;height:44px;display:grid;place-items:center}
@@ -84,14 +84,14 @@ h2{font-size:26px;margin:14px 0 8px;line-height:1.1}
 </section>
 
 <style>
-.total{background:var(--ink);color:var(--inv);border-radius:18px;padding:16px}
+.total{background:radial-gradient(100% 80% at 90% 0%,rgba(255,255,255,.12),transparent 60%),var(--g);color:#fff;box-shadow:var(--sh);border-radius:18px;padding:16px}
 .total small{opacity:.75;font-size:13px}.total .num{font-size:42px;line-height:1.05}
 .accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.acc{background:var(--card);border-radius:16px;padding:12px 14px;text-align:start;display:grid;gap:2px;align-content:start}
+.acc{background:var(--card);box-shadow:var(--sh);background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.08));border-radius:16px;padding:12px 14px;text-align:start;display:grid;gap:2px;align-content:start}
 .acc small{opacity:.8;font-size:13px}.acc b{font-size:19px;font-weight:600}
 .acc.neg b{text-decoration:underline wavy}
 .inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.ic2{background:#000;color:#fff;border-radius:18px;padding:16px;display:grid;gap:6px;text-align:start;width:100%}
+.ic2{background:radial-gradient(100% 70% at 80% 0%,rgba(255,255,255,.12),transparent 60%),var(--g);box-shadow:var(--sh);color:#fff;border-radius:18px;padding:16px;display:grid;gap:6px;text-align:start;width:100%}
 .ic2 svg{width:100%;max-width:220px;height:auto;justify-self:center;margin:4px 0 6px}
 .ic2 h3{margin:0;font-size:26px;line-height:1}
 .ic2 .num{font-size:34px;line-height:1.05}
@@ -114,7 +114,7 @@ h2{font-size:26px;margin:14px 0 8px;line-height:1.1}
 </section>
 
 <style>
-.goal{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:8px;margin-bottom:12px}
+.goal{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:16px;display:grid;gap:8px;margin-bottom:12px}
 .goal .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .goal h3{margin:0;font-size:24px;line-height:1.1}
 .goal .pct{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700}
@@ -155,7 +155,7 @@ h2{font-size:26px;margin:14px 0 8px;line-height:1.1}
 
 <style>
 .set{display:grid;gap:14px}
-.box{background:var(--card);border-radius:16px;padding:14px}
+.box{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:14px}
 .box h3{margin:0 0 4px;font-size:22px}
 .box p{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .field{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
@@ -190,12 +190,12 @@ label.t{font-size:13px;color:var(--mute);display:grid;gap:4px}
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;inset:auto 0 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
 nav button{font-size:12px;color:var(--mute);display:grid;justify-items:center;gap:1px;padding:6px 0}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 nav button[aria-current=true]{color:var(--ink);font-weight:700}
-#add{position:fixed;right:max(16px,calc(50vw - 304px));bottom:calc(74px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--inv);font-size:32px;line-height:1;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#add{position:fixed;right:max(16px,calc(50vw - 304px));bottom:calc(74px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;font-size:32px;line-height:1;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 </style>
 <button id="add" aria-label="Nuevo movimiento">+</button>
 <nav><main>
@@ -245,7 +245,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:700}
 </div>
 
 <style>
-#lock{position:fixed;inset:0;background:#000;color:#fff;z-index:20;display:grid;place-items:center;padding:20px}
+#lock{position:fixed;inset:0;background:radial-gradient(90% 60% at 50% 0%,rgba(255,255,255,.12),transparent 60%),var(--g);color:#fff;z-index:20;display:grid;place-items:center;padding:20px}
 #lock .in{display:grid;justify-items:center;gap:18px;width:min(300px,100%)}
 #lock h1{margin:0;font-size:30px}
 .dots{display:flex;gap:14px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}.dots i.on{background:#fff}
@@ -290,8 +290,8 @@ try{const r=localStorage.getItem(K2);
 const save=()=>{try{localStorage.setItem(K2,JSON.stringify(db))}catch(e){$('noStore').hidden=false}};
 function migrate(){db.m2=1}
 migrate();
-const BANK={mach:'#6c2bd9',scotia:'#ec111a',bchile:'#002d72',bestado:'#f47b20',red:'#e4002b',efe:'#000000'};
-const accCol=a=>a.col||BANK[a.id]||'#000000';
+const BANK={mach:'#6c2bd9',scotia:'#ec111a',bchile:'#002d72',bestado:'#f47b20',red:'#e4002b',efe:'#2e3037'};
+const accCol=a=>a.col||BANK[a.id]||'#2e3037';
 const txtOn=c=>{const n=parseInt(c.slice(1),16),l=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255));return l>170?'#000':'#fff'};
 if(!db.inv){db.inv=[{id:'casa',n:'Casa',h:0,g:0},{id:'auto',n:'Auto',h:0,g:0}]}
 if(canStore)save();
@@ -348,7 +348,7 @@ function debtInfo(f){
 }
 function renderAcc(){
   $('tot').textContent=money(total());
-  $('accs').innerHTML=db.acc.map(a=>{const b=bal(a.id),c=accCol(a);return `<button class="acc${b<0?' neg':''}" data-acc="${esc(a.id)}" style="background:${esc(c)};color:${txtOn(c)}${c==='#000000'?';border:1px solid var(--line)':''}"><small>${esc(a.n)}</small><b>${esc(money(b))}</b></button>`}).join('')+`<button class="add" id="addAcc">+ Cuenta</button>`;
+  $('accs').innerHTML=db.acc.map(a=>{const b=bal(a.id),c=accCol(a);return `<button class="acc${b<0?' neg':''}" data-acc="${esc(a.id)}" style="background:${esc(c)};color:${txtOn(c)}"><small>${esc(a.n)}</small><b>${esc(money(b))}</b></button>`}).join('')+`<button class="add" id="addAcc">+ Cuenta</button>`;
   let sum=0,open=0;
   const rows=db.fx.filter(f=>f.debt).map(f=>{const d=debtInfo(f);
     if(d.left===null){open++;return `<button class="debt" data-fx="${esc(f.id)}"><div class="l"><b>${esc(f.n)}</b><span>${esc(money(f.a))}/mes</span></div><small>Sin fecha de término. Toca para agregarla.</small></button>`}
@@ -538,7 +538,7 @@ $('wipe').onclick=()=>ask('¿Borrar todo y volver a los datos iniciales? No se p
 
 // pelota
 function drawBall(svg){const P=(cx,cy,r,rot)=>[0,1,2,3,4].map(i=>{const a=(rot-90+72*i)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2)}).join(' ');
-  let s=`<defs><clipPath id="c${svg.id}"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#fff"/><g clip-path="url(#c${svg.id})" stroke="#000" stroke-width="1.6" fill="#000">`;
+  let s=`<defs><clipPath id="c${svg.id}"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#fff"/><g clip-path="url(#c${svg.id})" stroke="#2a2c32" stroke-width="1.6" fill="#2a2c32">`;
   s+=`<polygon points="${P(50,50,13,0)}"/>`;
   for(let i=0;i<5;i++){const a=(-90+72*i)*Math.PI/180,x=50+40*Math.cos(a),y=50+40*Math.sin(a);
     s+=`<polygon points="${P(x,y,13,180+72*i)}"/><line x1="${(50+13*Math.cos(a)).toFixed(2)}" y1="${(50+13*Math.sin(a)).toFixed(2)}" x2="${(50+27*Math.cos(a)).toFixed(2)}" y2="${(50+27*Math.sin(a)).toFixed(2)}"/>`;
